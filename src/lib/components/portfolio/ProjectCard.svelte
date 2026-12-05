@@ -1,5 +1,6 @@
 <script lang="ts">
-	import type { ComponentType } from 'svelte';
+	import type { Component } from 'svelte';
+	type IconComponent = Component<{ class?: string; strokeWidth?: number }>;
 	import Badge from '../ui/badge/badge.svelte';
 	import { renderMarkdownSafe } from '$lib/markdown';
 
@@ -13,7 +14,7 @@
 	export let image: string = '';
 	export let video: string = '';
 
-	type ProjectLink = { icon: ComponentType; type: string; href: string };
+	type ProjectLink = { icon: IconComponent; type: string; href: string };
 	export let links: ProjectLink[] = [];
 
 	$: htmlDescription = renderMarkdownSafe(description);

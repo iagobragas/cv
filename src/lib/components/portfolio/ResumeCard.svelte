@@ -2,7 +2,7 @@
 	import * as Avatar from '$lib/components/ui/avatar';
 	import { Badge } from '$lib/components/ui/badge';
 	import { cn } from '$lib/utils';
-	import { ChevronRightIcon } from 'lucide-svelte';
+	import { ChevronRightIcon } from '@lucide/svelte';
 	import { quartOut } from 'svelte/easing';
 	import { slide } from 'svelte/transition';
 	export let logoUrl: string = '';

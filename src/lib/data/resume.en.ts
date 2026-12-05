@@ -1,4 +1,5 @@
-import { CodeIcon, Github, Globe, HomeIcon } from 'lucide-svelte';
+import { CodeIcon, Globe, HomeIcon } from '@lucide/svelte';
+import Github from '$lib/components/icons/GithubIcon.svelte';
 // Navbar Icons
 import GithubSvg from '$lib/imgs/github.svg';
 import GithubDarkSvg from '$lib/imgs/github-dark.svg';
