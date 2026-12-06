@@ -1,20 +1,34 @@
 <script lang="ts">
-	import * as Avatar from '$lib/components/ui/avatar';
-	import { Badge } from '$lib/components/ui/badge';
-	import { cn } from '$lib/utils';
+	import * as Avatar from '#lib/components/ui/avatar/index.ts';
+	import { Badge } from '#lib/components/ui/badge/index.ts';
+	import { cn } from '#lib/utils.ts';
 	import { ChevronRightIcon } from '@lucide/svelte';
 	import { quartOut } from 'svelte/easing';
 	import { slide } from 'svelte/transition';
-	export let logoUrl: string = '';
-	export let company: string = '';
-	export let title: string = '';
-	export let subtitle: string = '';
-	export let href: string = '';
-	export let badges: string[] = [''];
-	export let description: string = '';
-	export let start: string = '';
-	export let end: string = '';
-	let isExpanded = false;
+	interface Props {
+		logoUrl?: string;
+		company?: string;
+		title?: string;
+		subtitle?: string;
+		href?: string;
+		badges?: string[];
+		description?: string;
+		start?: string;
+		end?: string;
+	}
+
+	let {
+		logoUrl = '',
+		company = '',
+		title = '',
+		subtitle = '',
+		href = '',
+		badges = [''],
+		description = '',
+		start = '',
+		end = ''
+	}: Props = $props();
+	let isExpanded = $state(false);
 
 	let handleClick = (e: MouseEvent) => {
 		if (description) {
@@ -24,7 +38,7 @@
 	};
 </script>
 
-<a href={href || '#'} rel="external" on:click={handleClick}>
+<a href={href || '#'} rel="external" onclick={handleClick}>
 	<div class="flex rounded-lg bg-card text-card-foreground">
 		<div class="flex-none">
 			<Avatar.Root class="bg-muted-background m-auto size-12 border dark:bg-foreground">
@@ -32,11 +46,11 @@
 				<Avatar.Fallback>{company[0]}</Avatar.Fallback>
 			</Avatar.Root>
 		</div>
-		<div class="group ml-4 flex-grow flex-col items-center">
+		<div class="group ml-4 grow flex-col items-center">
 			<div class="flex flex-col">
 				<div class="flex items-center justify-between gap-x-2 text-base">
 					<h3
-						class="inline-flex items-center justify-center text-xs font-semibold leading-none sm:text-sm"
+						class="inline-flex items-center justify-center text-xs leading-none font-semibold sm:text-sm"
 					>
 						{company}
 						{#if badges?.length > 0 && badges[0] !== ''}
@@ -55,7 +69,7 @@
 							)}
 						/>
 					</h3>
-					<div class="text-right text-xs tabular-nums text-muted-foreground sm:text-sm">
+					<div class="text-right text-xs text-muted-foreground tabular-nums sm:text-sm">
 						{start} - {end || 'Present'}
 					</div>
 				</div>

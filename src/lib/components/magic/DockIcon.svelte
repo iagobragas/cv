@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { Spring } from 'svelte/motion';
-	import { cn } from '$lib/utils';
+	import { cn } from '#lib/utils.ts';
 
 	const BASE_SIZE = 38;
 

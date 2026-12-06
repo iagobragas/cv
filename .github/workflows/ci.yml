@@ -1,0 +1,33 @@
+# Type check, lint, tests, dead-code check and build on every push to master and on every PR.
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - name: Type check (svelte-check)
+        run: npm run check
+      - name: Lint (prettier + eslint)
+        run: npm run lint
+      - name: Tests (vitest)
+        run: npm test
+      - name: Unused code (knip)
+        run: npm run knip
+      - name: Build
+        run: npm run build
+      - name: Audit (production dependencies)
+        run: npm audit --omit=dev --audit-level=moderate

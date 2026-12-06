@@ -1,4 +1,4 @@
-import { isLanguage, type Language } from '$lib/data/resume';
+import { isLanguage, type Language } from '#lib/data/resume.ts';
 
 export function languageFromAcceptLanguage(acceptLanguage: string | null): Language {
 	if (!acceptLanguage) return 'en';

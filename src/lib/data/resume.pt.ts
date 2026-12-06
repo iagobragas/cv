@@ -1,20 +1,20 @@
 import { CodeIcon, Globe, HomeIcon } from '@lucide/svelte';
-import Github from '$lib/components/icons/GithubIcon.svelte';
+import Github from '#lib/components/icons/GithubIcon.svelte';
 // Ícones da Navbar
-import GithubSvg from '$lib/imgs/github.svg';
-import GithubDarkSvg from '$lib/imgs/github-dark.svg';
+import GithubSvg from '#lib/imgs/github.svg';
+import GithubDarkSvg from '#lib/imgs/github-dark.svg';
 
-import PeerListSvg from '$lib/imgs/peerlist.svg';
-import PeerListDarkSvg from '$lib/imgs/peerlist-dark.svg';
+import PeerListSvg from '#lib/imgs/peerlist.svg';
+import PeerListDarkSvg from '#lib/imgs/peerlist-dark.svg';
 
-import GmailSvg from '$lib/imgs/gmail.svg';
-import GmailDarkSvg from '$lib/imgs/gmail-dark.svg';
+import GmailSvg from '#lib/imgs/gmail.svg';
+import GmailDarkSvg from '#lib/imgs/gmail-dark.svg';
 
-import LinkedinSvg from '$lib/imgs/linkedin.svg';
-import LinkedinDarkSvg from '$lib/imgs/linkedin-dark.svg';
+import LinkedinSvg from '#lib/imgs/linkedin.svg';
+import LinkedinDarkSvg from '#lib/imgs/linkedin-dark.svg';
 
-import TwitterSvg from '$lib/imgs/x.svg';
-import TwitterDarkSvg from '$lib/imgs/x-dark.svg';
+import TwitterSvg from '#lib/imgs/x.svg';
+import TwitterDarkSvg from '#lib/imgs/x-dark.svg';
 
 // Seus dados de currículo
 export const DATA = {

@@ -2,22 +2,36 @@
 	import type { Component } from 'svelte';
 	type IconComponent = Component<{ class?: string; strokeWidth?: number }>;
 	import Badge from '../ui/badge/badge.svelte';
-	import { renderMarkdownSafe } from '$lib/markdown';
-
-	export let className: string = '';
-	export let title: string;
-	export let href: string = '';
-	export let description: string;
-	export let dates: string;
-	export let tags: readonly string[];
-	export let link: string = '';
-	export let image: string = '';
-	export let video: string = '';
+	import { renderMarkdownSafe } from '#lib/markdown.ts';
 
 	type ProjectLink = { icon: IconComponent; type: string; href: string };
-	export let links: ProjectLink[] = [];
+	interface Props {
+		className?: string;
+		title: string;
+		href?: string;
+		description: string;
+		dates: string;
+		tags: readonly string[];
+		link?: string;
+		image?: string;
+		video?: string;
+		links?: ProjectLink[];
+	}
 
-	$: htmlDescription = renderMarkdownSafe(description);
+	let {
+		className = '',
+		title,
+		href = '',
+		description,
+		dates,
+		tags,
+		link = '',
+		image = '',
+		video = '',
+		links = []
+	}: Props = $props();
+
+	let htmlDescription = $derived(renderMarkdownSafe(description));
 </script>
 
 <!-- Card -->
@@ -48,7 +62,7 @@
 			</div>
 
 			<div
-				class="prose max-w-full text-pretty font-sans text-xs text-muted-foreground dark:prose-invert"
+				class="prose max-w-full font-sans text-xs text-pretty text-muted-foreground dark:prose-invert"
 			>
 				{#if description}
 					<!-- HTML comes from the hardened markdown renderer -->
@@ -60,7 +74,7 @@
 	</div>
 
 	<!-- Card Content -->
-	<div class="mt-auto flex flex-col text-pretty px-2 font-sans text-sm text-muted-foreground">
+	<div class="mt-auto flex flex-col px-2 font-sans text-sm text-pretty text-muted-foreground">
 		{#if tags && tags.length > 0}
 			<div class="mt-2 flex flex-wrap gap-1">
 				{#each tags as tag (tag)}
@@ -73,13 +87,13 @@
 	</div>
 
 	<!-- Card Footer -->
-	<div class="flex items-center px-2 pb-2 pt-2">
+	<div class="flex items-center px-2 pt-2 pb-2">
 		{#if links && links.length > 0}
 			<div class="flex flex-row flex-wrap items-start gap-1">
 				{#each links as item (item.href)}
 					<a href={item.href} target="_blank" rel="external noreferrer">
 						<Badge class="flex items-center justify-center gap-1 px-2 py-1 text-[10px]">
-							<svelte:component this={item.icon} class="mb-px size-3" strokeWidth={1.6} />
+							<item.icon class="mb-px size-3" strokeWidth={1.6} />
 							{item.type}
 						</Badge>
 					</a>

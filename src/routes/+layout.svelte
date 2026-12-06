@@ -1,25 +1,23 @@
 <script lang="ts">
-	import Navbar from '$lib/components/portfolio/Navbar.svelte';
-	import { createResumeI18n, type Language } from '$lib/data/resume';
-	import { setResumeContext } from '$lib/data/resume-context';
+	import Navbar from '#lib/components/portfolio/Navbar.svelte';
+	import { createResumeI18n } from '#lib/data/resume.ts';
+	import { setResumeContext } from '#lib/data/resume-context.ts';
 	import '../app.css';
-	import { ModeWatcher, setMode, mode } from 'mode-watcher';
-	import { onMount } from 'svelte';
+	import { ModeWatcher } from 'mode-watcher';
+	import { untrack } from 'svelte';
+	import type { LayoutProps } from './$types';
 
-	export let data: { language: Language };
+	let { data, children }: LayoutProps = $props();
 
-	const resumeI18n = createResumeI18n(data.language);
+	// The server-resolved language only seeds the store; the toggle updates it client-side.
+	const resumeI18n = createResumeI18n(untrack(() => data.language));
 	setResumeContext(resumeI18n);
-
-	onMount(() => {
-		if (!$mode) setMode('dark');
-	});
 </script>
 
-<ModeWatcher />
+<ModeWatcher defaultMode="dark" />
 <div
 	class="relative mx-auto min-h-screen max-w-2xl bg-background px-6 py-12 font-sans antialiased sm:py-24"
 >
-	<slot />
+	{@render children?.()}
 	<Navbar />
 </div>

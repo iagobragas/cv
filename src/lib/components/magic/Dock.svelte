@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { cn } from '$lib/utils';
+	import { cn } from '#lib/utils.ts';
 
 	type DockState = { mouseX: number; magnification: number; distance: number };
 
@@ -28,7 +28,7 @@
 	onmousemove={(e) => (mouseX = e.clientX)}
 	onmouseleave={() => (mouseX = Infinity)}
 	class={cn(
-		'supports-backdrop-blur:bg-white/10 supports-backdrop-blur:dark:bg-black/10 mx-auto mt-8 flex h-[58px] w-max gap-2 rounded-2xl border p-2 backdrop-blur-md',
+		'mx-auto mt-8 flex h-[58px] w-max gap-2 rounded-2xl border p-2 backdrop-blur-md supports-backdrop-blur:bg-white/10 supports-backdrop-blur:dark:bg-black/10',
 		{
 			'items-start': direction === 'top',
 			'items-center': direction === 'middle',

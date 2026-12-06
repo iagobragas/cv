@@ -1,18 +1,8 @@
 <script lang="ts">
 	import { Avatar as AvatarPrimitive } from 'bits-ui';
-	import { cn } from '$lib/utils.js';
+	import { cn } from '#lib/utils.ts';
 
-	type $$Props = AvatarPrimitive.ImageProps;
-
-	let className: $$Props['class'] = undefined;
-	export let src: $$Props['src'] = undefined;
-	export let alt: $$Props['alt'] = undefined;
-	export { className as class };
+	let { class: className, ...rest }: AvatarPrimitive.ImageProps = $props();
 </script>
 
-<AvatarPrimitive.Image
-	{src}
-	{alt}
-	class={cn('aspect-square h-full w-full', className)}
-	{...$$restProps}
-/>
+<AvatarPrimitive.Image class={cn('aspect-square h-full w-full', className)} {...rest} />

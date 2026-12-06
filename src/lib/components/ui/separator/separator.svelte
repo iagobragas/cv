@@ -1,22 +1,20 @@
 <script lang="ts">
 	import { Separator as SeparatorPrimitive } from 'bits-ui';
-	import { cn } from '$lib/utils.js';
+	import { cn } from '#lib/utils.ts';
 
-	type $$Props = SeparatorPrimitive.RootProps;
-
-	let className: $$Props['class'] = undefined;
-	export let orientation: $$Props['orientation'] = 'horizontal';
-	export let decorative: $$Props['decorative'] = undefined;
-	export { className as class };
+	let {
+		class: className,
+		orientation = 'horizontal',
+		...rest
+	}: SeparatorPrimitive.RootProps = $props();
 </script>
 
 <SeparatorPrimitive.Root
 	class={cn(
 		'shrink-0 bg-border',
-		orientation === 'horizontal' ? 'h-[1px] w-full' : 'h-full w-[1px]',
+		orientation === 'horizontal' ? 'h-px w-full' : 'h-full w-px',
 		className
 	)}
 	{orientation}
-	{decorative}
-	{...$$restProps}
+	{...rest}
 />
