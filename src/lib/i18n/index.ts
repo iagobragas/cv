@@ -1,4 +1,4 @@
-import type { Language } from '$lib/data/resume';
+import type { Language } from '#lib/data/resume.ts';
 import type { Messages } from './types';
 import { MESSAGES_EN } from './en';
 import { MESSAGES_PT } from './pt';

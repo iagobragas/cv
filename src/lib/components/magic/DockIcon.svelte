@@ -1,39 +1,49 @@
 <script lang="ts">
-	import { cn } from '$lib/utils';
-	import { Motion, useMotionValue, useSpring, useTransform } from 'svelte-motion';
+	import type { Snippet } from 'svelte';
+	import { Spring } from 'svelte/motion';
+	import { cn } from '#lib/utils.ts';
 
-	export let magnification = 60;
-	export let distance = 160;
-	export let mouseX = 0;
-	let mint = useMotionValue(mouseX);
-	$: mint.set(mouseX);
+	const BASE_SIZE = 38;
 
-	let className: string | undefined = '';
-	export { className as class };
+	interface Props {
+		magnification?: number;
+		distance?: number;
+		mouseX?: number;
+		class?: string;
+		children?: Snippet;
+	}
 
-	let iconElement: HTMLDivElement;
+	let {
+		magnification = 60,
+		distance = 160,
+		mouseX = Infinity,
+		class: className = '',
+		children
+	}: Props = $props();
 
-	let distanceCalc = useTransform(mint, (val: number) => {
-		const bounds = iconElement?.getBoundingClientRect() ?? { x: 0, width: 0 };
-		return val - bounds.x - bounds.width / 2;
+	let iconElement: HTMLDivElement | undefined = $state();
+	const width = new Spring(BASE_SIZE, { stiffness: 0.2, damping: 0.5 });
+
+	// Grow linearly from BASE_SIZE (at `distance` px away) to `magnification` (under the cursor).
+	$effect(() => {
+		let target = BASE_SIZE;
+		if (iconElement && Number.isFinite(mouseX)) {
+			const bounds = iconElement.getBoundingClientRect();
+			const offset = Math.abs(mouseX - bounds.x - bounds.width / 2);
+			const t = Math.min(offset / distance, 1);
+			target = magnification + (BASE_SIZE - magnification) * t;
+		}
+		width.target = target;
 	});
-
-	let widthSync = useTransform(distanceCalc, [-distance, 0, distance], [38, magnification, 38]);
-
-	let width = useSpring(widthSync, {
-		mass: 0.1,
-		stiffness: 150,
-		damping: 12
-	});
-
-	let iconClass = cn(
-		'flex aspect-square cursor-pointer items-center justify-center rounded-full',
-		className
-	);
 </script>
 
-<Motion style={{ width: width }} let:motion>
-	<div use:motion bind:this={iconElement} class={iconClass}>
-		<slot></slot>
-	</div>
-</Motion>
+<div
+	bind:this={iconElement}
+	style:width="{width.current}px"
+	class={cn(
+		'flex aspect-square cursor-pointer items-center justify-center rounded-full',
+		className
+	)}
+>
+	{@render children?.()}
+</div>

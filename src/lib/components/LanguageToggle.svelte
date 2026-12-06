@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { getResumeContext } from '$lib/data/resume-context';
+	import { getResumeContext } from '#lib/data/resume-context.ts';
 
 	const { language, messages } = getResumeContext();
-	let isSaving = false;
+	let isSaving = $state(false);
 
 	async function handleToggleLanguage() {
 		if (isSaving) return;
@@ -33,7 +33,7 @@
 </script>
 
 <button
-	on:click={handleToggleLanguage}
+	onclick={handleToggleLanguage}
 	aria-label={$messages.toggleLanguageAria}
 	aria-busy={isSaving}
 	disabled={isSaving}

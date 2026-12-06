@@ -1,12 +1,12 @@
 <script>
-	import BlurFade from '$lib/components/magic/BlurFade.svelte';
-	// import HackathonCard from '$lib/components/portfolio/HackathonCard.svelte';
-	import ProjectCard from '$lib/components/portfolio/ProjectCard.svelte';
-	import ResumeCard from '$lib/components/portfolio/ResumeCard.svelte';
-	import * as Avatar from '$lib/components/ui/avatar';
-	import Badge from '$lib/components/ui/badge/badge.svelte';
-	import { getResumeContext } from '$lib/data/resume-context';
-	import { renderMarkdownSafe } from '$lib/markdown';
+	import BlurFade from '#lib/components/magic/BlurFade.svelte';
+	// import HackathonCard from '#lib/components/portfolio/HackathonCard.svelte';
+	import ProjectCard from '#lib/components/portfolio/ProjectCard.svelte';
+	import ResumeCard from '#lib/components/portfolio/ResumeCard.svelte';
+	import * as Avatar from '#lib/components/ui/avatar/index.ts';
+	import Badge from '#lib/components/ui/badge/badge.svelte';
+	import { getResumeContext } from '#lib/data/resume-context.ts';
+	import { renderMarkdownSafe } from '#lib/markdown.ts';
 	let BLUR_FADE_DELAY = 0.04;
 	const { DATA, messages } = getResumeContext();
 </script>
@@ -34,7 +34,7 @@
 	<meta name="google-site-verification" content="your-google-verification-code" />
 	<meta name="yandex-verification" content="your-yandex-verification-code" />
 </svelte:head>
-<main class="flex min-h-[100dvh] flex-col space-y-10">
+<main class="flex min-h-dvh flex-col space-y-10">
 	<section id="hero">
 		<div class="mx-auto w-full max-w-2xl space-y-8">
 			<div class="flex justify-between gap-2">
@@ -42,11 +42,13 @@
 					<BlurFade
 						delay={BLUR_FADE_DELAY}
 						class="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none"
-						yOffset={8}>{$messages.heroTitle}</BlurFade
+						yOffset={8}
 					>
-					<BlurFade class="max-w-[600px] md:text-xl" delay={BLUR_FADE_DELAY}
-						>{$messages.heroSubtitle}</BlurFade
-					>
+						{$messages.heroTitle}
+					</BlurFade>
+					<BlurFade class="max-w-[600px] md:text-xl" delay={BLUR_FADE_DELAY}>
+						{$messages.heroSubtitle}
+					</BlurFade>
 				</div>
 				<BlurFade delay={BLUR_FADE_DELAY}>
 					<Avatar.Root class="size-28 border">
@@ -63,7 +65,7 @@
 		</BlurFade>
 		<BlurFade delay={BLUR_FADE_DELAY * 1.4}>
 			<div
-				class="prose max-w-full text-pretty font-sans text-sm text-muted-foreground dark:prose-invert"
+				class="prose max-w-full font-sans text-sm text-pretty text-muted-foreground dark:prose-invert"
 			>
 				<!-- HTML comes from the hardened markdown renderer -->
 				<!-- eslint-disable-next-line svelte/no-at-html-tags -->

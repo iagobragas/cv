@@ -1,7 +1,7 @@
 import { writable, derived } from 'svelte/store';
 import type { Readable, Writable } from 'svelte/store';
-import { getMessagesByLanguage } from '$lib/i18n';
-import type { Messages } from '$lib/i18n/types';
+import { getMessagesByLanguage } from '#lib/i18n/index.ts';
+import type { Messages } from '#lib/i18n/types.ts';
 
 import { DATA as DATA_EN } from './resume.en';
 import { DATA as DATA_PT } from './resume.pt';
@@ -13,7 +13,7 @@ const RESUMES = {
 	pt: DATA_PT
 } satisfies Record<Language, typeof DATA_EN>;
 
-export type ResumeData = (typeof RESUMES)[Language];
+type ResumeData = (typeof RESUMES)[Language];
 
 export function isLanguage(value: string | null | undefined): value is Language {
 	return value === 'en' || value === 'pt';

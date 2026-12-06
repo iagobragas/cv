@@ -4,11 +4,11 @@ Personal portfolio built with SvelteKit and deployed on Vercel.
 
 ## Stack
 
-- SvelteKit (Svelte 5)
-- TypeScript
-- TailwindCSS
-- Bits UI
-- Vercel adapter
+- SvelteKit 3 (Svelte 5 runes) on Vite 8
+- TypeScript 6
+- Tailwind CSS 4 (CSS-first config in `src/app.css`)
+- Bits UI 2
+- Vercel adapter (Node.js 26 runtime)
 
 ## Main Features
 
@@ -29,6 +29,8 @@ Personal portfolio built with SvelteKit and deployed on Vercel.
 
 ## Development
 
+Requires Node.js 26 LTS (pinned in `.node-version`; `engine-strict` is on).
+
 Install dependencies:
 
 ```bash
@@ -46,8 +48,13 @@ Run checks:
 ```bash
 npm run check
 npm run lint
+npm test
+npm run knip
 npm run build
 ```
+
+CI (`.github/workflows/ci.yml`) runs the same checks plus `npm audit` on every PR.
+Dependabot opens monthly update PRs for npm packages and GitHub Actions.
 
 ## Deployment
 

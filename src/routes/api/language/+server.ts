@@ -1,5 +1,5 @@
-import { isLanguage } from '$lib/data/resume';
-import { getLanguageCookieOptions } from '$lib/server/language';
+import { isLanguage } from '#lib/data/resume.ts';
+import { getLanguageCookieOptions } from '#lib/server/language.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request, cookies, url }) => {

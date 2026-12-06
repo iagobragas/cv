@@ -1,18 +1,11 @@
 <script lang="ts">
 	import { Avatar as AvatarPrimitive } from 'bits-ui';
-	import { cn } from '$lib/utils.js';
+	import { cn } from '#lib/utils.ts';
 
-	type $$Props = AvatarPrimitive.RootProps;
-
-	let className: $$Props['class'] = undefined;
-	export let delayMs: $$Props['delayMs'] = undefined;
-	export { className as class };
+	let { class: className, ...rest }: AvatarPrimitive.RootProps = $props();
 </script>
 
 <AvatarPrimitive.Root
-	{delayMs}
 	class={cn('relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full', className)}
-	{...$$restProps}
->
-	<slot />
-</AvatarPrimitive.Root>
+	{...rest}
+/>

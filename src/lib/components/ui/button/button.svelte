@@ -1,19 +1,14 @@
 <script lang="ts">
 	import { Button as ButtonPrimitive } from 'bits-ui';
-	import { type Props, buttonVariants } from './index.js';
+	import { type Props, buttonVariants } from './index.ts';
+	import { cn } from '#lib/utils.ts';
 
-	type $$Props = Props;
+	let { class: className, variant = 'default', size = 'default', ...rest }: Props = $props();
 
-	let className: $$Props['class'] = undefined;
-	export let variant: $$Props['variant'] = 'default';
-	export let size: $$Props['size'] = 'default';
-	export { className as class };
+	// `type` is only valid on <button>; links (href) must not get it.
+	const rootProps = $derived(
+		(rest.href ? rest : { type: 'button', ...rest }) as ButtonPrimitive.RootProps
+	);
 </script>
 
-<ButtonPrimitive.Root
-	class={`${buttonVariants({ variant, size })} ${className ?? ''}`.trim()}
-	type="button"
-	{...$$restProps}
->
-	<slot />
-</ButtonPrimitive.Root>
+<ButtonPrimitive.Root {...rootProps} class={cn(buttonVariants({ variant, size }), className)} />

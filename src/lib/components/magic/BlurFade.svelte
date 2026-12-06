@@ -1,46 +1,55 @@
 <script lang="ts">
-	import { Motion, AnimatePresence } from 'svelte-motion';
-	import { inview } from 'svelte-inview';
-	import { cn } from '$lib/utils';
-	export let duration = 0.4;
-	export let delay = 0;
-	export let yOffset = 8;
-	export let inViewMargin = '-20px';
-	export let blur = '2px';
-	export let id = crypto.randomUUID().slice(0, 6);
-	export let once = true;
-	let defaultVariants = {
-		hidden: { opacity: 0, y: yOffset, filter: `blur(${blur})` },
-		visible: { opacity: 1, y: 0, filter: `blur(0px)` }
+	import type { Snippet } from 'svelte';
+	import type { Attachment } from 'svelte/attachments';
+	import { cn } from '#lib/utils.ts';
+
+	interface Props {
+		duration?: number;
+		delay?: number;
+		yOffset?: number;
+		inViewMargin?: string;
+		blur?: string;
+		once?: boolean;
+		class?: string;
+		children?: Snippet;
+	}
+
+	let {
+		duration = 0.4,
+		delay = 0,
+		yOffset = 8,
+		inViewMargin = '-20px',
+		blur = '2px',
+		once = true,
+		class: className = '',
+		children
+	}: Props = $props();
+
+	let visible = $state(false);
+
+	const inView: Attachment<HTMLElement> = (node) => {
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				visible = entry.isIntersecting;
+				if (visible && once) observer.disconnect();
+			},
+			{ rootMargin: inViewMargin }
+		);
+		observer.observe(node);
+		return () => observer.disconnect();
 	};
-	let isInView = 'hidden';
-	let _class = '';
-	export { _class as class };
 </script>
 
-<AnimatePresence let:item list={[{ key: id }]}>
-	{@const _unused = item}
-	<Motion
-		initial="hidden"
-		animate={isInView}
-		exit="hidden"
-		variants={defaultVariants}
-		transition={{
-			delay: 0.04 + delay,
-			duration,
-			ease: 'easeOut'
-		}}
-		let:motion
-	>
-		<div
-			use:inview={{ rootMargin: inViewMargin, unobserveOnEnter: once }}
-			use:motion
-			on:inview_change={({ detail }) => {
-				isInView = detail.inView ? 'visible' : 'hidden';
-			}}
-			class={cn(_class)}
-		>
-			<slot>Default</slot>
-		</div>
-	</Motion>
-</AnimatePresence>
+<div
+	{@attach inView}
+	class={cn('motion-reduce:transition-none', className)}
+	style:opacity={visible ? 1 : 0}
+	style:transform={visible ? 'none' : `translateY(${yOffset}px)`}
+	style:filter={visible ? 'blur(0px)' : `blur(${blur})`}
+	style:transition-property="opacity, transform, filter"
+	style:transition-timing-function="cubic-bezier(0, 0, 0.58, 1)"
+	style:transition-duration="{duration}s"
+	style:transition-delay="{0.04 + delay}s"
+>
+	{@render children?.()}
+</div>
